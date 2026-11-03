@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+.idea/
+dist/
+web-build/
+coverage/
+android/
+ios/
+assets/
+package-lock.json
+expo-env.d.ts
+AGENTS.md
+.env
+.env.*

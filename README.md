@@ -1,56 +1,115 @@
-# Welcome to your Expo app 👋
+# TSOFT Pokédex
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación multiplataforma para explorar Pokémon, buscarlos en línea y consultar sus características. Desarrollada con Expo SDK 58, React Native 0.88, React 19.3 y TypeScript.
 
-## Get started
+## Requerimientos
 
-1. Install dependencies
+- Node.js 22.13 o superior, compatible con Expo SDK 58.
+- npm, incluido con Node.js.
+- Para Android: un dispositivo con Expo Go compatible con el SDK o un emulador configurado con Android Studio.
+- Para el simulador de iOS: macOS y Xcode. También puedes utilizar un dispositivo físico con Expo Go compatible con el SDK.
 
-   ```bash
-   npm install
+La aplicación consume [PokéAPI](https://pokeapi.co/docs/v2) directamente. No requiere un backend propio, credenciales ni variables de entorno.
+
+## Dependencias
+
+| Librería                       | Descripción                                                                 |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| `react-native-screens`         | Soporte nativo para pantallas de navegación.                                |
+| `react-native-gesture-handler` | Infraestructura para reconocer gestos.                                      |
+| `react-native-reanimated`      | Infraestructura para animaciones.                                           |
+| `react-native-worklets`        | Ejecución de worklets.                                                      |
+| `expo-constants`               | Acceso a constantes y configuración de Expo.                                |
+| `expo-device`                  | Información del dispositivo.                                                |
+| `expo-font`                    | Carga de fuentes.                                                           |
+| `expo-linking`                 | Utilidades para enlaces.                                                    |
+| `expo-image`                   | Componente de imágenes; la app utiliza actualmente `Image` de React Native. |
+| `expo-system-ui`               | Integración con la interfaz del sistema.                                    |
+| `expo-web-browser`             | Apertura de enlaces en el navegador.                                        |
+| `expo-symbols`                 | Símbolos de interfaz según la plataforma.                                   |
+| `expo-glass-effect`            | Efectos visuales de vidrio.                                                 |
+| `@expo/ui`                     | Componentes de interfaz nativa integrados con Expo.                         |
+
+### Desarrollo
+
+| Librería                 | Descripción                                           |
+| ------------------------ | ----------------------------------------------------- |
+| `typescript`             | Comprobación estática de tipos.                       |
+| `@types/react`           | Definiciones de tipos para React.                     |
+| `eslint`                 | Detección de errores y prácticas problemáticas.       |
+| `eslint-config-expo`     | Reglas de análisis estático para Expo y React Native. |
+| `eslint-config-prettier` | Desactiva reglas incompatibles con Prettier.          |
+| `prettier`               | Formato consistente del código.                       |
+
+Las pruebas usan el ejecutor integrado de Node.js (`node:test`) y `node:assert/strict`.
+
+## Instalación y ejecución
+
+1. Desde la carpeta del proyecto, instala las dependencias.
+
+   ```sh
+   npm ci
    ```
 
-2. Start the app
+2. Inicia el servidor de desarrollo.
 
-   ```bash
-   npx expo start
+   ```sh
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+3. Para iniciar directamente una plataforma.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+   ```sh
+   npm run web
+   ```
 
-## Get a fresh project
+   ```sh
+   npm run android
+   ```
 
-When you're ready, run:
+   ```sh
+   npm run ios
+   ```
 
-```bash
-npm run reset-project
+
+## Desarrollo
+
+Ejecuta los scripts desde la raíz del proyecto.
+
+| Script                  | Descripción                                                                                           |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| `npm start`             | Inicia el servidor de desarrollo de Expo.                                                             |
+| `npm run web`           | Inicia la aplicación para navegador.                                                                  |
+| `npm run android`       | Inicia Expo y abre Android.                                                                           |
+| `npm run ios`           | Inicia Expo y abre el simulador de iOS.                                                               |
+| `npm run typecheck`     | Comprueba tipos sin generar archivos compilados.                                                      |
+| `npm run lint`          | Revisa el código y falla ante errores o advertencias.                                                 |
+| `npm run lint:fix`      | Aplica correcciones automáticas de ESLint.                                                            |
+| `npm run format`        | Aplica formato con Prettier.                                                                          |
+| `npm run format:check`  | Comprueba el formato sin modificar archivos.                                                          |
+| `npm run check`         | Ejecuta tipos, lint y comprobación de formato; no incluye las pruebas.                                |
+| `npm test`              | Ejecuta las pruebas de `tests/*.test.cjs`.                                                            |
+| `npm run reset-project` | Mueve o elimina el código actual y recrea la plantilla inicial; revisa el script antes de ejecutarlo. |
+
+## Documentación técnica
+
+```text
+src/
+├── app/                         # Rutas y configuración de navegación
+│   ├── _layout.tsx
+│   ├── index.tsx                # Colección y búsqueda
+│   └── pokemon/[id].tsx         # Detalle
+├── features/pokemon/
+│   ├── domain/                  # Tipos, contrato del repositorio y casos de uso
+│   ├── data/                    # DTOs, validación, mapeo y repositorio
+│   ├── presentation/            # Pantallas, componentes, hooks y estilos
+│   └── pokemon.dependencies.ts  # Conexión de HTTP, caché, repositorio y casos de uso
+└── shared/
+    ├── errors/                  # Errores y mensajes para la interfaz
+    ├── network/                 # Cliente HTTP, cancelación y tiempo de espera
+    ├── storage/                 # Caché y persistencia por plataforma
+    └── theme/                   # Colores compartidos
+tests/
+└── pokemon.test.cjs             # Pruebas de las capas portables
 ```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
