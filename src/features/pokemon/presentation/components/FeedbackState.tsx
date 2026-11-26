@@ -29,8 +29,7 @@ export function FeedbackState({
         <Pressable
           accessibilityRole="button"
           onPress={onAction}
-          style={styles.button}
-        >
+          style={styles.button}>
           <Text style={styles.buttonText}>{actionLabel}</Text>
         </Pressable>
       ) : null}

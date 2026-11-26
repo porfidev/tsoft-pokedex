@@ -57,7 +57,6 @@ Las pruebas usan el ejecutor integrado de Node.js (`node:test`) y `node:assert/s
    npm start
    ```
 
-
 3. Para iniciar directamente una plataforma.
 
    ```sh
@@ -71,7 +70,6 @@ Las pruebas usan el ejecutor integrado de Node.js (`node:test`) y `node:assert/s
    ```sh
    npm run ios
    ```
-
 
 ## Desarrollo
 

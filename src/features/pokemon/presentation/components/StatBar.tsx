@@ -10,8 +10,7 @@ export function StatBar({ stat }: StatBarProps) {
     <View
       style={styles.row}
       accessible
-      accessibilityLabel={`${statLabels[stat.name] ?? stat.name}: ${stat.value}`}
-    >
+      accessibilityLabel={`${statLabels[stat.name] ?? stat.name}: ${stat.value}`}>
       <Text style={styles.label}>{statLabels[stat.name] ?? stat.name}</Text>
       <Text style={styles.value}>{stat.value}</Text>
       <View style={styles.track}>

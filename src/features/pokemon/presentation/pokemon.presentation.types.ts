@@ -13,4 +13,4 @@ export type PokemonDetailState = {
   refreshing: boolean;
   error: string | null;
 };
-export type PokemonScreenParams = { id?: string | string[] };
+export type PokemonScreenParams = { id?: string };

@@ -3,6 +3,24 @@ const path = require('node:path');
 const ts = require('typescript');
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
+const Module = require('node:module');
+const root = path.resolve(__dirname, '..');
+
+const originalResolveFilename = Module._resolveFilename;
+
+Module._resolveFilename = function (request, parent, isMain, options) {
+  const resolveRequest = request.startsWith('@/')
+    ? path.join(root, 'src', request.slice(2))
+    : request;
+
+  return originalResolveFilename.call(
+    this,
+    resolveRequest,
+    parent,
+    isMain,
+    options,
+  );
+};
 
 // Compile only the portable application layers with the project's existing compiler.
 require.extensions['.ts'] = (module, filename) => {
@@ -16,7 +34,6 @@ require.extensions['.ts'] = (module, filename) => {
   });
   module._compile(compiled.outputText, filename);
 };
-const root = path.resolve(__dirname, '..');
 const { createCache } = require(
   path.join(root, 'src/shared/storage/createCache.ts'),
 );

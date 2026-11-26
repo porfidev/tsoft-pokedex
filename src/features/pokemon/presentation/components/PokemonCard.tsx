@@ -19,8 +19,7 @@ export const PokemonCard = memo(function PokemonCard({
       accessibilityRole="button"
       accessibilityLabel={`Ver detalle de ${displayName(pokemon.name)}, número ${pokemon.id}`}
       onPress={() => onPress(pokemon.id)}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
-    >
+      style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
       <View style={styles.top}>
         <Text style={styles.number}>{pokemonNumber(pokemon.id)}</Text>
         <View style={styles.arrow}>

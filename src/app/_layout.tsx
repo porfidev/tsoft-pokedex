@@ -12,8 +12,7 @@ function RootLayout() {
           headerShown: false,
           contentStyle: { backgroundColor: colors.paper },
           animation: 'slide_from_right',
-        }}
-      >
+        }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="pokemon/[id]" />
       </Stack>

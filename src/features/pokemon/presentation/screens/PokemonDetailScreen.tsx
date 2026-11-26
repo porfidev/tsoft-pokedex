@@ -36,16 +36,14 @@ export function PokemonDetailScreen({ id }: PokemonDetailScreenProps) {
             onRefresh={query.refresh}
             tintColor="#CE4339"
           />
-        }
-      >
+        }>
         <PokedexHeader />
         <View style={styles.nav}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Volver a la colección"
             onPress={goBack}
-            style={styles.back}
-          >
+            style={styles.back}>
             <Text style={styles.backIcon}>←</Text>
           </Pressable>
         </View>
@@ -99,8 +97,7 @@ export function PokemonDetailScreen({ id }: PokemonDetailScreenProps) {
                   accessibilityRole="button"
                   onPress={query.refresh}
                   disabled={query.refreshing}
-                  style={styles.updateButton}
-                >
+                  style={styles.updateButton}>
                   <Text style={styles.updateText}>Actualizar ↻</Text>
                 </Pressable>
               </View>

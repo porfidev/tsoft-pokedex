@@ -22,8 +22,6 @@ import { styles } from './PokemonListScreen.styles';
 export function PokemonListScreen() {
   const query = usePokemonList();
   const [search, setSearch] = useState('');
-  const { width } = useWindowDimensions();
-  const columns = width >= 900 ? 4 : width >= 620 ? 3 : 2;
   const searching = search.trim().length > 0;
   const onlineSearch = usePokemonSearch(search);
   const items = searching ? onlineSearch.items : query.items;
@@ -37,11 +35,13 @@ export function PokemonListScreen() {
     [],
   );
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+    <SafeAreaView
+      style={styles.screen}
+      edges={['top', 'left', 'right', 'bottom']}
+    >
       <FlatList
-        key={columns}
         data={items}
-        numColumns={columns}
+        numColumns={2}
         keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => (
           <PokemonCard pokemon={item} onPress={openDetail} />

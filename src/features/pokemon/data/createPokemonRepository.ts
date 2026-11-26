@@ -4,9 +4,9 @@ import type {
   PokemonSummary,
   RequestOptions,
 } from '../domain/pokemon.types';
-import type { HttpClient } from '../../../shared/network/http.types';
-import type { createCache } from '../../../shared/storage/createCache';
-import { AppError } from '../../../shared/errors/AppError';
+import type { HttpClient } from '@/shared/network/http.types';
+import type { createCache } from '@/shared/storage/createCache';
+import { AppError } from '@/shared/errors/AppError';
 import {
   isPageDto,
   isPokemonDto,

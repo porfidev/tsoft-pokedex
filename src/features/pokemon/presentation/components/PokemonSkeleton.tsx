@@ -6,8 +6,7 @@ export function PokemonSkeleton() {
     <View
       style={styles.grid}
       accessibilityLabel="Cargando Pokémon"
-      accessibilityRole="progressbar"
-    >
+      accessibilityRole="progressbar">
       {Array.from({ length: 6 }, (_, index) => (
         <View key={index} style={styles.card}>
           <View style={styles.number} />

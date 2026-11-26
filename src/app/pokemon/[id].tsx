@@ -4,11 +4,10 @@ import type { PokemonScreenParams } from '@/features/pokemon/presentation/pokemo
 
 function PokemonDetailRoute() {
   const { id } = useLocalSearchParams<PokemonScreenParams>();
-  const value = Array.isArray(id) ? id[0] : id;
   return (
     <PokemonDetailScreen
-      key={value}
-      id={value && /^\d+$/.test(value) ? Number(value) : NaN}
+      key={id}
+      id={id && /^\d+$/.test(id) ? Number(id) : NaN}
     />
   );
 }
